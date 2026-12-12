@@ -29,7 +29,6 @@ borrow | ˈbɒrəʊ | позичати | Can I borrow your pen?
 
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash   # встановити Claude Code (один раз)
-gh auth login                                     # або увійти в GitHub іншим способом: репозиторій приватний
 git clone https://github.com/lglesniak/english-words.git
 cd english-words
 claude
