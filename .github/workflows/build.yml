@@ -1,0 +1,35 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: |
+          cat > local.yml <<'YML'
+          settings:
+            base:
+              BUNDLE_PREFIX: com.example.ci
+              DEVELOPMENT_TEAM: ""
+              APP_GROUP_ID: group.com.example.ci.englishwords
+              APP_ENTITLEMENTS: App/EnglishWords.entitlements
+              WIDGET_ENTITLEMENTS: Widget/EnglishWordsWidget.entitlements
+          YML
+          xcodegen generate
+      - name: Build for simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project EnglishWords.xcodeproj -scheme EnglishWords \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 80
