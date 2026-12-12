@@ -46,10 +46,10 @@ enum AppTheme: String, CaseIterable, Identifiable {
     var accent: Color {
         switch self {
         case .lavender: return Color(hex: 0x5B5BD6)
-        case .sunset: return Color(hex: 0xE5567A)
-        case .mint: return Color(hex: 0x14937F)
-        case .sand: return Color(hex: 0xB8743A)
-        case .night: return Color(hex: 0xE0A21B)
+        case .sunset: return Color(hex: 0xD0466C)
+        case .mint: return Color(hex: 0x127F6E)
+        case .sand: return Color(hex: 0xA0612C)
+        case .night: return Color(hex: 0x9A6B00)
         }
     }
 
