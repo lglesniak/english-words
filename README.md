@@ -21,13 +21,31 @@ borrow | ˈbɒrəʊ | позичати | Can I borrow your pen?
 яблуко - apple
 ```
 
-## Встановлення на iPhone (потрібен Mac)
+## Найпростіше: нехай усе зробить Claude Code
+
+У репозиторії є [`CLAUDE.md`](CLAUDE.md) — покрокова інструкція для Claude. Він сам перевірить Xcode, згенерує проєкт, збере й встановить додаток, а тебе попросить лише про те, що потрібно зробити руками (увійти в Apple ID, підключити iPhone, натиснути «Довіряти»).
+
+На Маку в Терміналі:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash   # встановити Claude Code (один раз)
+gh auth login                                     # або увійти в GitHub іншим способом: репозиторій приватний
+git clone https://github.com/lglesniak/english-words.git
+cd english-words
+claude
+```
+
+І напиши Claude: **«Встанови цей додаток на мій iPhone»**.
+
+Через 7 днів (безкоштовний підпис) — знову `cd english-words && claude` і «переустанови додаток».
+
+## Встановлення вручну (потрібен Mac)
 
 1. **Xcode** — встанови з App Store і відкрий один раз (погодься встановити компоненти).
 2. **Apple ID у Xcode**: Xcode → Settings → Accounts → `+` → Apple ID. Платний акаунт розробника **не потрібен**.
 3. **Завантаж проєкт і запусти скрипт** у Терміналі:
    ```bash
-   git clone https://github.com/<твій-логін>/english-words.git
+   git clone https://github.com/lglesniak/english-words.git
    cd english-words
    ./setup.sh
    ```
